@@ -48,6 +48,13 @@ We use `patch-package` (https://www.npmjs.com/package/patch-package) to store a 
 to ensure multiple-hash mentions for work packages (e.g., `###2134`) work correctly.
 See https://community.openproject.org/work_packages/47084 for context.
 
+### Patch for ckeditor5-utils
+
+`patches/@ckeditor+ckeditor5-utils+49.0.1.patch` backports the CKEditor 49.1.0 fix for
+https://github.com/ckeditor/ckeditor5/issues/20251: `Rect#toAbsoluteRect()` counts the page scroll twice when `<body>`
+is positioned, which pushes balloons such as the mention list below the iOS keyboard (OP-20912).
+Remove the patch when updating CKEditor to 49.1.0 or later.
+
 ## Development
 
 - Run `npm run watch`
