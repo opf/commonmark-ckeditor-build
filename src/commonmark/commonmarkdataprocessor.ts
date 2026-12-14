@@ -134,6 +134,28 @@ function pageLinkTurboFrame(frameId: string, frameSrc: string, providerId: strin
  *
  * @implements module:engine/dataprocessor/dataprocessor~DataProcessor
  */
+// GFM only treats "[ ]" as a task box when text follows it on the same line, so an empty
+// item, or one whose text starts on the next line, would come back as the literal "[ ]".
+export function fixBareTaskBoxes(markdown: string): string {
+	const tokens = markdownIt({ html: true }).parse(markdown, {});
+	const bareLines = new Set<number>();
+	tokens.forEach((token, i) => {
+		const inline = tokens[i + 1];
+		if (token.type === 'paragraph_open' && tokens[i - 1]?.type === 'list_item_open' && token.map &&
+			inline?.type === 'inline' && /^\[[ xX]\][ \t]*(?:\n|$)/.test(inline.content)) {
+			bareLines.add(token.map[0]);
+		}
+	});
+	if (bareLines.size === 0) {
+		return markdown;
+	}
+	const parts = markdown.split(/(\r\n|\r|\n)/);
+	for (const line of bareLines) {
+		parts[line * 2] = parts[line * 2].replace(/(\[[ xX]\])([ \t]*)$/, '$1 &nbsp;$2');
+	}
+	return parts.join('');
+}
+
 export default class CommonMarkDataProcessor {
 	declare _htmlDP: HtmlDataProcessor;
 	declare _domConverter: ViewDomConverter;
@@ -177,6 +199,8 @@ export default class CommonMarkDataProcessor {
 			tokens[idx].content = tokens[idx].content.replace(/\n$/, '');
 			return previousRenderer!(tokens, idx, options, env, self);
 		};
+
+		data = fixBareTaskBoxes(data);
 
 		const html = parser.render(data);
 
@@ -479,6 +503,8 @@ export default class CommonMarkDataProcessor {
 		let turndown = turndownService.turndown(domFragment);
 
 		// Escape non-breaking space characters
+		turndown = fixBareTaskBoxes(turndown);
+
 		return turndown.replace(/\u00A0/, '&nbsp;').replace('###turndown-ignore###\n', '');
 	}
 }
