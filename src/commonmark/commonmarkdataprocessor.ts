@@ -384,6 +384,9 @@ export default class CommonMarkDataProcessor {
 			}
 		});
 
+		// CommonMark has no syntax for highlights, so they stay inline HTML.
+		turndownService.keep(['mark'] as TurndownService.TagName[]);
+
 		turndownService.addRule('strikethrough', {
 			// <strike> is obsolete and missing from the DOM typings' tag names.
 			filter: ['del', 's', 'strike'] as TurndownService.TagName[],

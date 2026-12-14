@@ -9,6 +9,7 @@ import { Autoformat } from '@ckeditor/ckeditor5-autoformat';
 import { Bold } from '@ckeditor/ckeditor5-basic-styles';
 import { Code } from '@ckeditor/ckeditor5-basic-styles';
 import { Strikethrough } from '@ckeditor/ckeditor5-basic-styles'
+import { Highlight } from '@ckeditor/ckeditor5-highlight';
 import { Italic } from '@ckeditor/ckeditor5-basic-styles';
 import { BlockQuote } from '@ckeditor/ckeditor5-block-quote';
 import { Heading } from '@ckeditor/ckeditor5-heading';
@@ -75,6 +76,7 @@ export const builtinPlugins = [
 	Code,
 	Italic,
 	Strikethrough,
+	Highlight,
 	BlockQuote,
 	Heading,
 	ImageBlock,
