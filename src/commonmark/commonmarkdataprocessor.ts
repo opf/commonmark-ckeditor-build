@@ -134,6 +134,27 @@ function pageLinkTurboFrame(frameId: string, frameSrc: string, providerId: strin
  *
  * @implements module:engine/dataprocessor/dataprocessor~DataProcessor
  */
+// GFM only treats "[ ]" as a task box when text follows it on the same line, so an empty
+// item, or one whose text starts on the next line, would come back as the literal "[ ]".
+export function fixBareTaskBoxes(markdown: string): string {
+	let fence: string | null = null;
+	return markdown.split('\n').map((line) => {
+		const f = /^[ \t]*(`{3,}|~{3,})/.exec(line);
+		if (f) {
+			if (fence === null) {
+				fence = f[1][0];
+			} else if (f[1][0] === fence) {
+				fence = null;
+			}
+			return line;
+		}
+		if (fence !== null) {
+			return line;
+		}
+		return line.replace(/^([ \t]*(?:[*+-]|\d+[.)])[ \t]+\[[ xX]\])([ \t]*)$/, '$1 &nbsp;$2');
+	}).join('\n');
+}
+
 export default class CommonMarkDataProcessor {
 	declare _htmlDP: HtmlDataProcessor;
 	declare _domConverter: ViewDomConverter;
@@ -177,6 +198,8 @@ export default class CommonMarkDataProcessor {
 			tokens[idx].content = tokens[idx].content.replace(/\n$/, '');
 			return previousRenderer!(tokens, idx, options, env, self);
 		};
+
+		data = fixBareTaskBoxes(data);
 
 		const html = parser.render(data);
 
@@ -479,6 +502,8 @@ export default class CommonMarkDataProcessor {
 		let turndown = turndownService.turndown(domFragment);
 
 		// Escape non-breaking space characters
+		turndown = fixBareTaskBoxes(turndown);
+
 		return turndown.replace(/\u00A0/, '&nbsp;').replace('###turndown-ignore###\n', '');
 	}
 }
