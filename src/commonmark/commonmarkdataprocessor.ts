@@ -384,8 +384,15 @@ export default class CommonMarkDataProcessor {
 			}
 		});
 
-		// CommonMark has no syntax for highlights, so they stay inline HTML.
-		turndownService.keep(['mark'] as TurndownService.TagName[]);
+		// CommonMark has no syntax for highlights, so they stay inline HTML around Markdown content.
+		turndownService.addRule('highlight', {
+			filter: ['mark'],
+			replacement: (content, node) => {
+				const className = (node as HTMLElement).getAttribute('class');
+				const classAttribute = className ? ` class="${className.replace(/"/g, '&quot;')}"` : '';
+				return content ? `<mark${classAttribute}>${content}</mark>` : '';
+			}
+		});
 
 		turndownService.addRule('strikethrough', {
 			// <strike> is obsolete and missing from the DOM typings' tag names.
