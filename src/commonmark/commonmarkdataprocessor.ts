@@ -137,22 +137,23 @@ function pageLinkTurboFrame(frameId: string, frameSrc: string, providerId: strin
 // GFM only treats "[ ]" as a task box when text follows it on the same line, so an empty
 // item, or one whose text starts on the next line, would come back as the literal "[ ]".
 export function fixBareTaskBoxes(markdown: string): string {
-	let fence: string | null = null;
-	return markdown.split('\n').map((line) => {
-		const f = /^[ \t]*(`{3,}|~{3,})/.exec(line);
-		if (f) {
-			if (fence === null) {
-				fence = f[1][0];
-			} else if (f[1][0] === fence) {
-				fence = null;
-			}
-			return line;
+	const tokens = markdownIt({ html: true }).parse(markdown, {});
+	const bareLines = new Set<number>();
+	tokens.forEach((token, i) => {
+		const inline = tokens[i + 1];
+		if (token.type === 'paragraph_open' && tokens[i - 1]?.type === 'list_item_open' && token.map &&
+			inline?.type === 'inline' && /^\[[ xX]\][ \t]*(?:\n|$)/.test(inline.content)) {
+			bareLines.add(token.map[0]);
 		}
-		if (fence !== null) {
-			return line;
-		}
-		return line.replace(/^([ \t]*(?:[*+-]|\d+[.)])[ \t]+\[[ xX]\])([ \t]*)$/, '$1 &nbsp;$2');
-	}).join('\n');
+	});
+	if (bareLines.size === 0) {
+		return markdown;
+	}
+	const parts = markdown.split(/(\r\n|\r|\n)/);
+	for (const line of bareLines) {
+		parts[line * 2] = parts[line * 2].replace(/(\[[ xX]\])([ \t]*)$/, '$1 &nbsp;$2');
+	}
+	return parts.join('');
 }
 
 export default class CommonMarkDataProcessor {
