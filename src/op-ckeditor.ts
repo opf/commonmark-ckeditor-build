@@ -25,6 +25,8 @@ FullEditor.defaultConfig!.toolbar = {
 			'|',
 			'bold',
 			'italic',
+			'underline',
+			'fontColor',
 			'strikethrough',
 			'code',
 			'insertCodeBlock',
@@ -57,6 +59,8 @@ ConstrainedEditor.defaultConfig!.toolbar = {
 	items: [
 		'bold',
 		'italic',
+		'underline',
+		'fontColor',
 		'strikethrough',
 		'code',
 		'insertCodeBlock',
