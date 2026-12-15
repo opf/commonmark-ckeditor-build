@@ -55,6 +55,8 @@ ConstrainedEditor.builtinPlugins = builtinPlugins;
 ConstrainedEditor.defaultConfig = Object.assign({}, defaultConfig);
 ConstrainedEditor.defaultConfig!.toolbar = {
 	items: [
+		'heading',
+		'|',
 		'bold',
 		'italic',
 		'strikethrough',
