@@ -27,4 +27,13 @@ describe('Text style buttons', () => {
 		expect(fontColor.documentColors).toBe(0);
 		expect(fontColor.colors).toHaveLength(9);
 	});
+
+	it('writes palette colours the way CKEditor reads them back', () => {
+		// The font colour upcast removes all whitespace from the style value; a palette entry
+		// with spaces would never be marked as the current colour after reopening the text.
+		const colors = FullEditor.defaultConfig!.fontColor!.colors as { color: string }[];
+		for (const { color } of colors) {
+			expect(color).toBe(color.replace(/\s/g, ''));
+		}
+	});
 });
