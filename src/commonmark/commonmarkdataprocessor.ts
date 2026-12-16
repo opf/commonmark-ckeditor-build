@@ -392,6 +392,25 @@ export default class CommonMarkDataProcessor {
 			}
 		});
 
+		// CommonMark has no syntax for underline or text colour, so their tags stay inline HTML
+		// around Markdown content (converted and escaped like any other text).
+		turndownService.addRule('underline', {
+			filter: ['u'],
+			replacement: (content) => content.trim() ? `<u>${content}</u>` : content,
+		});
+
+		turndownService.addRule('fontColor', {
+			filter: (node) => node.nodeName === 'SPAN' && !!(node as HTMLElement).style.color,
+			replacement: (content, node) => {
+				const color = (node as HTMLElement).style.color;
+				// Only a plain colour value goes back into the style attribute.
+				if (!content.trim() || !/^[#a-zA-Z0-9(),.%\s-]+$/.test(color)) {
+					return content;
+				}
+				return `<span style="color:${color}">${content}</span>`;
+			}
+		});
+
 		turndownService.addRule('workPackageQuickinfo', {
 			filter: (node) => node.nodeName === 'OPCE-MACRO-WP-QUICKINFO',
 			replacement: (_content, node) => {

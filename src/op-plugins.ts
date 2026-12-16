@@ -10,6 +10,8 @@ import { Bold } from '@ckeditor/ckeditor5-basic-styles';
 import { Code } from '@ckeditor/ckeditor5-basic-styles';
 import { Strikethrough } from '@ckeditor/ckeditor5-basic-styles'
 import { Italic } from '@ckeditor/ckeditor5-basic-styles';
+import { Underline } from '@ckeditor/ckeditor5-basic-styles';
+import { FontColor } from '@ckeditor/ckeditor5-font';
 import { BlockQuote } from '@ckeditor/ckeditor5-block-quote';
 import { Heading } from '@ckeditor/ckeditor5-heading';
 import { ImageCaption } from '@ckeditor/ckeditor5-image';
@@ -74,6 +76,8 @@ export const builtinPlugins = [
 	Bold,
 	Code,
 	Italic,
+	Underline,
+	FontColor,
 	Strikethrough,
 	BlockQuote,
 	Heading,

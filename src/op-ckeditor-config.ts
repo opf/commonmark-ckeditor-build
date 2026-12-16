@@ -30,6 +30,27 @@ export const defaultConfig: EditorConfig = {
 	toolbar: {
 		// Will be defined by each build
 	},
+	fontColor: {
+		// Mid-tone colours keep about 4.3:1 contrast on both the light and the dark theme
+		// background, so coloured text stays readable when the theme changes. No free
+		// colour picker: any other value would be unreadable in one of the two themes.
+		// Written without spaces: CKEditor strips whitespace from a colour when it loads content,
+		// so only this form lets a saved colour match its palette entry again.
+		colors: [
+			{color: 'rgb(226,54,54)', label: 'Red'},
+			{color: 'rgb(184,99,15)', label: 'Orange'},
+			{color: 'rgb(142,121,16)', label: 'Olive'},
+			{color: 'rgb(40,138,40)', label: 'Green'},
+			{color: 'rgb(34,135,126)', label: 'Teal'},
+			{color: 'rgb(45,120,225)', label: 'Blue'},
+			{color: 'rgb(161,88,213)', label: 'Purple'},
+			{color: 'rgb(219,51,135)', label: 'Pink'},
+			{color: 'rgb(120,120,120)', label: 'Gray'},
+		],
+		columns: 5,
+		colorPicker: false,
+		documentColors: 0,
+	},
 	OPMacroEmbeddedTable: {
 		toolbar: [
 			'opEditEmbeddedTableQuery',
